@@ -1,6 +1,6 @@
 #include "CPU.h"
 
-#include "consts.h"
+#include "../consts.h"
 
 void CPU::incrPC(int n) {
     pc = (pc + n) % MEMORY_SIZE;  // mod 2^24 (32 - 8 bit instruction size)

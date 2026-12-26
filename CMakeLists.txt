@@ -5,9 +5,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(tc32
-        main.cpp
-        Computer.cpp
-        CPU.cpp
-        Memory.cpp
-        Program.cpp
+        src/main.cpp
+        src/computer/Computer.cpp
+        src/computer/CPU.cpp
+        src/computer/Memory.cpp
+        src/assembler/Program.cpp
+        src/Opcode.h
 )

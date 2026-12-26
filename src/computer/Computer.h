@@ -3,7 +3,7 @@
 
 #include "CPU.h"
 #include "Memory.h"
-#include "consts.h"
+#include "../consts.h"
 
 
 class Computer {

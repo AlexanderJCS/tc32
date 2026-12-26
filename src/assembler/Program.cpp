@@ -1,7 +1,7 @@
 #include "Program.h"
 
 #include <unordered_map>
-#include "consts.h"
+#include "../consts.h"
 
 std::vector<uint32_t> assemble(const std::vector<Statement>& statements) {
     // Build label map

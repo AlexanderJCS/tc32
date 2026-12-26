@@ -1,11 +1,9 @@
-#include <iostream>
-
-#include "Computer.h"
-#include "Program.h"
+#include "computer/Computer.h"
+#include "assembler/Program.h"
 
 
 int main() {
-    auto program = assemble(std::vector<Statement>{
+    auto program = assemble({
             Statement{"",        Opcode::LOAD,     "counter"},
             Statement{"loop",    Opcode::OUTPUT,   ""},
             Statement{"",        Opcode::SUB,      "one"},

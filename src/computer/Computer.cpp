@@ -3,6 +3,8 @@
 #include <bit>
 #include <iostream>
 
+#include "../Opcode.h"
+
 Computer::Computer(const std::vector<uint32_t>& instructions) : memory(Memory{MEMORY_SIZE}){
     for (size_t i = 0; i < instructions.size(); i++) {
         memory.write(i, instructions[i]);
@@ -126,56 +128,56 @@ void Computer::doHalt() {
 
 void Computer::nextConfig() {
     uint32_t atPC = memory.read(cpu.getPC());
-    uint32_t opcode = (atPC & OPCODE_MASK) >> ADDRESS_BITS;
+    auto opcode = static_cast<Opcode>((atPC & OPCODE_MASK) >> ADDRESS_BITS);
     uint32_t addr = atPC & ADDRESS_MASK;
 
     switch (opcode) {
-        case 0:
+        case Opcode::HALT:
             doHalt();
             break;
-        case 1:
+        case Opcode::LOAD:
             doLoad(addr);
             break;
-        case 2:
+        case Opcode::STORE:
             doStore(addr);
             break;
-        case 3:
+        case Opcode::ADD:
             doAdd(addr);
             break;
-        case 4:
+        case Opcode::SUB:
             doSub(addr);
             break;
-        case 5:
+        case Opcode::INPUT:
             doInput();
             break;
-        case 6:
+        case Opcode::OUTPUT:
             doOutput();
             break;
-        case 7:
+        case Opcode::JUMP:
             doJump(addr);
             break;
-        case 8:
+        case Opcode::SKIPZERO:
             doSkipZero();
             break;
-        case 9:
+        case Opcode::SKIPPOS:
             doSkipPos();
             break;
-        case 10:
+        case Opcode::SKIPERR:
             doSkipErr();
             break;
-        case 11:
+        case Opcode::LOADI:
             doLoadi(addr);
             break;
-        case 12:
+        case Opcode::STOREI:
             doStorei(addr);
             break;
-        case 13:
+        case Opcode::SHIFT:
             doShift(addr);
             break;
-        case 14:
+        case Opcode::AND:
             doAnd(addr);
             break;
-        case 15:
+        case Opcode::XOR:
             doXor(addr);
             break;
     }
