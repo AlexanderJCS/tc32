@@ -22,6 +22,13 @@ enum class Opcode : uint8_t {
     LIT,
     PUSH,
     POP,
+    MUL,
+    DIV,
+    MOD,
+    FADD,
+    FSUB,
+    FMUL,
+    FDIV,
     DATA
 };
 

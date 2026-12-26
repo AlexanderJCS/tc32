@@ -151,6 +151,90 @@ void Computer::doPop() {
     cpu.incrPC(1);
 }
 
+void Computer::doMul(uint32_t addr) {
+    uint32_t a = cpu.getAcc();
+    uint32_t b = memory.read(addr);
+
+    bool negA = a >> 31;
+    bool negB = b >> 31;
+
+    uint32_t magA = negA ? 0u - a : a;
+    uint32_t magB = negB ? 0u - b : b;
+
+    uint32_t limit = (negA != negB) ? 0x80000000u : 0x7FFFFFFFu;
+    bool overflow = magB != 0 && magA > limit / magB;
+
+    cpu.setAEB(overflow);
+    cpu.setAcc(a * b);
+    cpu.incrPC(1);
+}
+
+void Computer::doDiv(uint32_t addr) {
+    int32_t a = std::bit_cast<int32_t>(cpu.getAcc());
+    int32_t b = std::bit_cast<int32_t>(memory.read(addr));
+
+    if (b == 0 || (a == INT32_MIN && b == -1)) {
+        cpu.setAEB(true);
+        cpu.setAcc(0);
+    } else {
+        cpu.setAEB(false);
+        cpu.setAcc(std::bit_cast<uint32_t>(a / b));
+    }
+
+    cpu.incrPC(1);
+}
+
+void Computer::doMod(uint32_t addr) {
+    int32_t a = std::bit_cast<int32_t>(cpu.getAcc());
+    int32_t b = std::bit_cast<int32_t>(memory.read(addr));
+
+    if (b == 0 || (a == INT32_MIN && b == -1)) {
+        cpu.setAEB(true);
+        cpu.setAcc(0);
+    } else {
+        cpu.setAEB(false);
+        cpu.setAcc(std::bit_cast<uint32_t>(a % b));
+    }
+
+    cpu.incrPC(1);
+}
+
+void Computer::doFAdd(uint32_t addr) {
+    cpu.setAcc(
+        std::bit_cast<uint32_t>(
+            std::bit_cast<float>(cpu.getAcc()) +
+            std::bit_cast<float>(memory.read(addr))
+        ));
+    cpu.incrPC(1);
+}
+
+void Computer::doFSub(uint32_t addr) {
+    cpu.setAcc(
+        std::bit_cast<uint32_t>(
+            std::bit_cast<float>(cpu.getAcc()) -
+            std::bit_cast<float>(memory.read(addr))
+        ));
+    cpu.incrPC(1);
+}
+
+void Computer::doFMul(uint32_t addr) {
+    cpu.setAcc(
+        std::bit_cast<uint32_t>(
+            std::bit_cast<float>(cpu.getAcc()) *
+            std::bit_cast<float>(memory.read(addr))
+        ));
+    cpu.incrPC(1);
+}
+
+void Computer::doFDiv(uint32_t addr) {
+    cpu.setAcc(
+        std::bit_cast<uint32_t>(
+            std::bit_cast<float>(cpu.getAcc()) /
+            std::bit_cast<float>(memory.read(addr))
+        ));
+    cpu.incrPC(1);
+}
+
 void Computer::doHalt() {
     cpu.setRF(false);
 }
@@ -217,6 +301,27 @@ void Computer::nextConfig() {
         break;
     case Opcode::POP:
         doPop();
+        break;
+    case Opcode::MUL:
+        doMul(addr);
+        break;
+    case Opcode::DIV:
+        doDiv(addr);
+        break;
+    case Opcode::MOD:
+        doMod(addr);
+        break;
+    case Opcode::FADD:
+        doFAdd(addr);
+        break;
+    case Opcode::FSUB:
+        doFSub(addr);
+        break;
+    case Opcode::FMUL:
+        doFMul(addr);
+        break;
+    case Opcode::FDIV:
+        doFDiv(addr);
         break;
     }
 }

@@ -35,6 +35,14 @@ public:
     void doPush(uint32_t val);
     void doPop();
 
+    void doMul(uint32_t addr);
+    void doDiv(uint32_t addr);
+    void doMod(uint32_t addr);
+    void doFAdd(uint32_t addr);
+    void doFSub(uint32_t addr);
+    void doFMul(uint32_t addr);
+    void doFDiv(uint32_t addr);
+
     void doHalt();
 
     void nextConfig();
