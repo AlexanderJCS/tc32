@@ -22,6 +22,14 @@ void CPU::setAEB(bool aeb) {
     this->aeb = aeb;
 }
 
+void CPU::setHP(uint32_t hp) {
+    this->hp = hp;
+}
+
+void CPU::setSP(uint32_t sp) {
+    this->sp = sp;
+}
+
 uint32_t CPU::getAcc() const {
     return acc;
 }
@@ -36,4 +44,12 @@ bool CPU::getRF() const {
 
 bool CPU::getAEB() const {
     return aeb;
+}
+
+uint32_t CPU::getSP() const {
+    return sp;
+}
+
+uint32_t CPU::getHP() const {
+    return hp;
 }

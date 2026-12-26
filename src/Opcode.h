@@ -19,6 +19,9 @@ enum class Opcode : uint8_t {
     SHIFT,
     AND,
     XOR,
+    LIT,
+    PUSH,
+    POP,
     DATA
 };
 

@@ -11,6 +11,7 @@ Computer::Computer(const std::vector<uint32_t>& instructions) : memory(Memory{ME
     }
 
     cpu = CPU{};
+    cpu.setHP(instructions.size());
 }
 
 
@@ -122,6 +123,34 @@ void Computer::doXor(uint32_t addr) {
     cpu.incrPC(1);
 }
 
+void Computer::doLit(uint32_t val) {
+    cpu.setAcc(val);
+    cpu.incrPC(1);
+}
+
+void Computer::doPush(uint32_t val) {
+    if (cpu.getSP() <= cpu.getHP()) {
+        throw std::runtime_error("Stack overflow");
+    }
+
+    cpu.setSP(cpu.getSP() - 1);
+    memory.write(cpu.getSP(), val);
+
+    cpu.incrPC(1);
+}
+
+void Computer::doPop() {
+    if (cpu.getSP() == MEMORY_SIZE) {
+        throw std::runtime_error("Stack underflow");
+    }
+
+    cpu.setAcc(memory.read(cpu.getSP()));
+    memory.write(cpu.getSP(), 0);
+    cpu.setSP(cpu.getSP() + 1);
+
+    cpu.incrPC(1);
+}
+
 void Computer::doHalt() {
     cpu.setRF(false);
 }
@@ -132,54 +161,63 @@ void Computer::nextConfig() {
     uint32_t addr = atPC & ADDRESS_MASK;
 
     switch (opcode) {
-        case Opcode::HALT:
-            doHalt();
-            break;
-        case Opcode::LOAD:
-            doLoad(addr);
-            break;
-        case Opcode::STORE:
-            doStore(addr);
-            break;
-        case Opcode::ADD:
-            doAdd(addr);
-            break;
-        case Opcode::SUB:
-            doSub(addr);
-            break;
-        case Opcode::INPUT:
-            doInput();
-            break;
-        case Opcode::OUTPUT:
-            doOutput();
-            break;
-        case Opcode::JUMP:
-            doJump(addr);
-            break;
-        case Opcode::SKIPZERO:
-            doSkipZero();
-            break;
-        case Opcode::SKIPPOS:
-            doSkipPos();
-            break;
-        case Opcode::SKIPERR:
-            doSkipErr();
-            break;
-        case Opcode::LOADI:
-            doLoadi(addr);
-            break;
-        case Opcode::STOREI:
-            doStorei(addr);
-            break;
-        case Opcode::SHIFT:
-            doShift(addr);
-            break;
-        case Opcode::AND:
-            doAnd(addr);
-            break;
-        case Opcode::XOR:
-            doXor(addr);
-            break;
+    case Opcode::HALT:
+        doHalt();
+        break;
+    case Opcode::LOAD:
+        doLoad(addr);
+        break;
+    case Opcode::STORE:
+        doStore(addr);
+        break;
+    case Opcode::ADD:
+        doAdd(addr);
+        break;
+    case Opcode::SUB:
+        doSub(addr);
+        break;
+    case Opcode::INPUT:
+        doInput();
+        break;
+    case Opcode::OUTPUT:
+        doOutput();
+        break;
+    case Opcode::JUMP:
+        doJump(addr);
+        break;
+    case Opcode::SKIPZERO:
+        doSkipZero();
+        break;
+    case Opcode::SKIPPOS:
+        doSkipPos();
+        break;
+    case Opcode::SKIPERR:
+        doSkipErr();
+        break;
+    case Opcode::LOADI:
+        doLoadi(addr);
+        break;
+    case Opcode::STOREI:
+        doStorei(addr);
+        break;
+    case Opcode::SHIFT:
+        doShift(addr);
+        break;
+    case Opcode::AND:
+        doAnd(addr);
+        break;
+    case Opcode::XOR:
+        doXor(addr);
+        break;
+    case Opcode::LIT:
+        doLit(addr);
+        break;
+    case Opcode::PUSH:
+        doPush(addr);
+        break;
+    case Opcode::POP:
+        doPop();
+        break;
     }
 }
 

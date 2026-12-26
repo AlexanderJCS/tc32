@@ -31,6 +31,10 @@ public:
     void doAnd(uint32_t addr);
     void doXor(uint32_t addr);
 
+    void doLit(uint32_t val);
+    void doPush(uint32_t val);
+    void doPop();
+
     void doHalt();
 
     void nextConfig();
