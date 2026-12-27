@@ -1,0 +1,12 @@
+
+int x = 5
+
+fun func(int x, float y) {
+    return x + y
+}
+
+fun main() {
+
+}
+
+main();

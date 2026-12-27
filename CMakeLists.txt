@@ -11,4 +11,7 @@ add_executable(tc32
         src/computer/Memory.cpp
         src/assembler/Program.cpp
         src/Opcode.h
+        src/compiler/Token.h
+        src/compiler/Lexer.cpp
+        src/compiler/Lexer.h
 )
